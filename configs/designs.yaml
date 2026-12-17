@@ -1,0 +1,29 @@
+# Open-source RTL designs (copied from OpenROAD-flow-scripts, see designs/*/LICENSE)
+designs:
+  gcd:
+    top: gcd
+    files: [designs/gcd/gcd.v]
+  spi:
+    top: spi
+    files: [designs/spi/spi.v]
+  uart:
+    top: uart
+    files: [designs/uart/*.v]
+  aes:
+    top: aes_cipher_top
+    files: [designs/aes/*.v]
+  picorv32:
+    top: picorv32
+    files: [designs/picorv32/*.sv]
+    sv: true
+  ethmac:
+    top: ethmac
+    files: [designs/ethmac/*.v]
+    include: [designs/ethmac]
+  jpeg:
+    top: jpeg_encoder
+    files: [designs/jpeg/*.v]
+    include: [designs/jpeg/include]
+  dynamic_node:
+    top: dynamic_node_top_wrap
+    files: [designs/dynamic_node/*.v]

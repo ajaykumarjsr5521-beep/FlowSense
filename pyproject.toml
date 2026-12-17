@@ -1,0 +1,18 @@
+[project]
+name = "flowsense"
+version = "0.1.0"
+description = "ML analytics for EDA synthesis flows: runtime/resource prediction, failure root-cause classification and log anomaly detection"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scikit-learn", "matplotlib", "pyyaml", "yowasp-yosys"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+flowsense = "flowsense.cli:main"
+
+[tool.setuptools]
+packages = ["flowsense"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

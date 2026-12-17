@@ -1,0 +1,23 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Smoke run (3 real Yosys runs on small designs)
+        run: |
+          flowsense plan --per-design 1 --faults 0 --contention 0 --out /tmp/plan.jsonl
+          flowsense run --plan /tmp/plan.jsonl --limit 3 --runs-dir /tmp/runs --results /tmp/res.jsonl
+          flowsense --db /tmp/fs.db ingest --results /tmp/res.jsonl
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t flowsense .
+      - run: docker run --rm --entrypoint pytest flowsense -q

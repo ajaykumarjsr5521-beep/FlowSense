@@ -1,0 +1,376 @@
+{
+  "n_runs": 218,
+  "n_clean_runs": 116,
+  "n_designs": 8,
+  "label_counts": {
+    "none": 143,
+    "tool_crash": 15,
+    "syntax_error": 12,
+    "bad_option": 12,
+    "wrong_top": 12,
+    "bad_liberty": 12,
+    "missing_source": 10,
+    "timeout": 2
+  },
+  "runtime_prediction": {
+    "seen_designs": {
+      "baseline": {
+        "mae": 13.012481515079893,
+        "median_ape_pct": 88.71771373516522,
+        "r2_log": -0.25515563865638535
+      },
+      "ridge": {
+        "mae": 4.837931730016247,
+        "median_ape_pct": 34.068728010463985,
+        "r2_log": 0.9241573546150718
+      },
+      "random_forest": {
+        "mae": 3.6288854929513743,
+        "median_ape_pct": 13.695748610951009,
+        "r2_log": 0.9528354821280972
+      },
+      "gradient_boosting": {
+        "mae": 2.8787887614761205,
+        "median_ape_pct": 13.675062674814498,
+        "r2_log": 0.9616327071979163
+      }
+    },
+    "unseen_design": {
+      "baseline": {
+        "mae": 14.72130479647558,
+        "median_ape_pct": 97.43739516840107,
+        "r2_log": -0.6942471112824109
+      },
+      "ridge": {
+        "mae": 5.617777323643287,
+        "median_ape_pct": 28.92470586084889,
+        "r2_log": 0.8524012764125125
+      },
+      "random_forest": {
+        "mae": 9.176776763711347,
+        "median_ape_pct": 57.63545593901824,
+        "r2_log": 0.6216369482093055
+      },
+      "gradient_boosting": {
+        "mae": 8.805613341423326,
+        "median_ape_pct": 51.14329784303222,
+        "r2_log": 0.6275630686977391
+      }
+    }
+  },
+  "memory_prediction": {
+    "seen_designs": {
+      "baseline": {
+        "mae": 65.96613253789789,
+        "median_ape_pct": 13.58278558315579,
+        "r2_log": -0.15683046229299258
+      },
+      "ridge": {
+        "mae": 9.65727092391491,
+        "median_ape_pct": 3.367901551152202,
+        "r2_log": 0.979770081978742
+      },
+      "random_forest": {
+        "mae": 5.876658236957499,
+        "median_ape_pct": 0.6680029147126448,
+        "r2_log": 0.9807586412257056
+      },
+      "gradient_boosting": {
+        "mae": 3.512655360680345,
+        "median_ape_pct": 0.8763488313442181,
+        "r2_log": 0.994453035958313
+      }
+    },
+    "unseen_design": {
+      "baseline": {
+        "mae": 75.82041973904593,
+        "median_ape_pct": 14.640602041577043,
+        "r2_log": -0.35928164298306475
+      },
+      "ridge": {
+        "mae": 55.7569458766972,
+        "median_ape_pct": 10.96055239307262,
+        "r2_log": 0.3492756988745145
+      },
+      "random_forest": {
+        "mae": 63.797361071455335,
+        "median_ape_pct": 8.7813430841898,
+        "r2_log": 0.0048995527515640624
+      },
+      "gradient_boosting": {
+        "mae": 71.38149108375849,
+        "median_ape_pct": 5.590313370295343,
+        "r2_log": -0.0401863124261872
+      }
+    }
+  },
+  "runtime_top_features": {
+    "n_for": 0.447,
+    "n_param": 0.293,
+    "n_case": 0.059,
+    "code_lines": 0.03,
+    "n_assign": 0.027,
+    "recipe_manual_flow": 0.025,
+    "n_reg_decl": 0.022,
+    "recipe_synth_noabc": 0.02
+  },
+  "failure_classification": {
+    "labels": [
+      "bad_liberty",
+      "bad_option",
+      "missing_source",
+      "none",
+      "syntax_error",
+      "timeout",
+      "tool_crash",
+      "wrong_top"
+    ],
+    "rules": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0
+    },
+    "stratified_5fold": {
+      "macro_f1": 0.9338995215311005,
+      "accuracy": 0.9787234042553191,
+      "confusion": [
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          10,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          116,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12
+        ]
+      ]
+    },
+    "unseen_design": {
+      "macro_f1": 0.6804430949167791,
+      "accuracy": 0.9148936170212766,
+      "confusion": [
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          116,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12
+        ]
+      ]
+    }
+  },
+  "classifier_top_terms": {
+    "bad_liberty": [
+      "lib",
+      "lib not",
+      "lib NangateOpenCellLibrary",
+      "typ lib",
+      "typ"
+    ],
+    "bad_option": [
+      "if",
+      "lut",
+      "map",
+      "unless",
+      "option"
+    ],
+    "missing_source": [
+      "Parameter",
+      "rtl",
+      "ys ERROR",
+      "rtl not",
+      "width"
+    ],
+    "none": [
+      "OAI",
+      "sec",
+      "AOI",
+      "OAI OAI",
+      "NOR"
+    ],
+    "syntax_error": [
+      "bad",
+      "runs bad",
+      "data runs",
+      "data",
+      "runs"
+    ],
+    "timeout": [
+      "unmapped",
+      "dlatch",
+      "dlatch cell",
+      "dff dlatch",
+      "unmapped dff"
+    ],
+    "tool_crash": [
+      "ctrl",
+      "found ctrl",
+      "transition",
+      "transition transition",
+      "ctrl input"
+    ],
+    "wrong_top": [
+      "core",
+      "core not",
+      "Generating RTLIL",
+      "Generating",
+      "RTLIL representation"
+    ]
+  },
+  "anomaly_detection": {
+    "isolation_forest": {
+      "precision": 0.7575757575757576,
+      "recall": 0.9259259259259259,
+      "roc_auc": 0.905982905982906
+    },
+    "zscore_baseline": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "n_runs": 92,
+    "n_true_anomalies": 27
+  }
+}
