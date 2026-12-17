@@ -69,6 +69,28 @@ runtime residual vs the model's prediction, CPU efficiency, warning rate)
 ![confusion](reports/failure_confusion_matrix.png)
 ![anomaly](reports/anomaly_detection.png)
 
+## How it works
+
+1. **Plan** (`config.py`): a seeded sampler picks design and recipe combinations, adds 60 runs with
+   one deliberate misconfiguration each, and repeats 30 fast runs under CPU contention.
+2. **Run** (`runner.py`): each run gets its own Yosys script and folder, runs in a separate worker
+   process with a timeout, and records wall time, CPU time and peak memory (`getrusage`).
+3. **Parse and store** (`parser.py`, `db.py`): regular expressions pull errors, warnings, pass
+   counts, cell counts, area and ABC time out of each log; everything goes into three SQLite
+   tables joined by a `run_table` view. Static RTL features (lines, `always` blocks, `for` loops,
+   bit widths) are computed before any synthesis.
+4. **Runtime and memory models** (`models.py`): targets are log-transformed because runtimes span
+   two orders of magnitude. Every model is compared with a naive baseline (median per recipe).
+   Two validation splits: shuffled 5-fold (design seen in training) and leave-one-design-out
+   (brand-new design), because the second is what a real flow would face.
+5. **Root-cause classifier**: TF-IDF turns the last 40 log lines into word and word-pair weights;
+   logistic regression maps them to one of eight causes. Labels come from the experiment plan,
+   not from the log, so the model is not graded against its own rules.
+6. **Anomaly detection**: features are the runtime residual (actual vs out-of-fold prediction),
+   CPU efficiency (CPU time / wall time) and warning rate. An Isolation Forest is fitted on a
+   random half of healthy runs (a "known-good" window) and scored on the rest plus the
+   contention runs, so evaluation never uses the runs it was fitted on.
+
 ## Quick start
 
 ```bash
