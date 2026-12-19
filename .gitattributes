@@ -1,0 +1,3 @@
+# Keep third-party designs and generated reports out of the GitHub language statistics
+designs/** linguist-vendored
+reports/*.html linguist-generated
